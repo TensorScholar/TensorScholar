@@ -37,7 +37,7 @@ Every TensorScholar package attacks one slice of that failure mode, and every on
 | Package | What it governs | Gate it enforces |
 | --- | --- | --- |
 | [`inferenceledger`](https://github.com/TensorScholar/inferenceledger) | Model, provider, and execution-policy changes | Predeclared, non-compensatory change gates over paired workloads, with attempt-chain receipts and route-vs-observed billing reconciliation |
-| [`decisionlock`](https://github.com/TensorScholar/decisionlock) | High-stakes MCP tool calls | Decision-bound credential ceilings plus verifiable execution evidence |
+ [![CI](https://github.com/TensorScholar/decisionlock/actions/workflows/ci.yml/badge.svg)](https://github.com/TensorScholar/decisionlock/actions/workflows/ci.yml) | [`decisionlock`](https://github.com/TensorScholar/decisionlock) | High-stakes MCP tool calls | Decision-bound credential ceilings plus verifiable execution evidence |
 | [`permitdiff`](https://github.com/TensorScholar/permitdiff) | AI-agent permission changes | CI gate for permission edits that can grant more power |
 | [`proofdiff`](https://github.com/TensorScholar/proofdiff) | Evolving AI-system behavior | Evidence-first behavioral change analysis before a release ships |
 | [`claimseal`](https://github.com/TensorScholar/claimseal) | RFP and security-questionnaire answers | Claim provenance: every answer traceable to an artifact |
