@@ -1,18 +1,16 @@
 # Muhammad Atashi
 
-I build and maintain Python tooling for LLM runtime systems: inference-change evaluation, agent authorization and release gates, and durable handling of external side effects. I also write technical book chapters and proposals on transformer internals and production LLM systems; my portfolio is at [muhammad-atashi.pages.dev](https://muhammad-atashi.pages.dev), and my published packages are listed on [PyPI](https://pypi.org/user/ScholarTensor/).
+I build and maintain Python tooling and reference systems for LLM infrastructure: inference-change evaluation, agent authorization and release gates, and durable handling of external side effects. My portfolio is at [muhammad-atashi.pages.dev](https://muhammad-atashi.pages.dev), and my published packages are listed on [PyPI](https://pypi.org/user/ScholarTensor/).
 
-## Book Proposal & Submitted Chapters
-
-The two repositories below accompany two submitted book chapters and a book proposal. They distribute executable companion material and vector figures only; no manuscript chapters are hosted publicly.
+## Research & Reference Systems
 
 ### [transformer-backward-pass](https://github.com/TensorScholar/transformer-backward-pass)
 
-Companion PyTorch verification suite for *The Transformer Backward Pass: Derivations, Numerics, and Memory Contracts from Autograd to Tiled Attention*. It ships a deterministic CPU reference implementation of a frozen 29-ID Pre-RMSNorm autoregressive decoder (RoPE, SwiGLU, grouped-query attention), per-chapter verification scripts for Chapters 1–17, a `pytest` reconciliation suite, and vector figures. Derivations and numerics are checked along three axes: `float64` parity against PyTorch `autograd`, central finite-difference sweeps, and silent-bug mutation controls.
+Deterministic CPU PyTorch/NumPy reference and numerical verification suite for a Pre-RMSNorm autoregressive decoder (RoPE, SwiGLU, grouped-query attention). Validates gradient derivations, numerical stability, and memory contracts across 17 modular stages using `float64` PyTorch `autograd` parity checks, central finite-difference sweeps, and silent-bug mutation controls.
 
 ### [llmlab](https://github.com/TensorScholar/llmlab)
 
-Companion reference platform for *Inside Production LLM Systems: Engineering Latency, Cost, Reliability, and Security for Production AI Infrastructure*. It provides runnable implementations for Part 1 (Chapters 1–4: tracing and runtime contracts, KV-cache and roofline analysis, load generation and capacity planning, serving architectures) and for Chapter 10 (durable and multi-agent execution), on Python 3.11+ with PostgreSQL 16, local-first and without cloud dependencies.
+Local-first reference platform for LLM serving and durable agent execution on Python 3.11+ and PostgreSQL 16. Implements runtime tracing contracts, KV-cache and roofline analysis, load generation and capacity planning, serving architectures, and crash-safe multi-agent orchestration without cloud dependencies.
 
 ## Open-Source Packages
 
