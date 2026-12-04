@@ -1,51 +1,36 @@
-<h1 align="center">TensorScholar</h1>
+# Muhammad Atashi
 
-<p align="center">
-  <strong>Deterministic gates for AI systems that spend money, mutate state, or ship answers.</strong><br>
-  Six standalone Python packages—no hosted control plane, no LLM judges, no guesswork.
-</p>
+I build and maintain Python tooling for LLM runtime systems: inference-change evaluation, agent authorization and release gates, and durable handling of external side effects. I also write technical book chapters and proposals on transformer internals and production LLM systems; my portfolio is at [muhammad-atashi.pages.dev](https://muhammad-atashi.pages.dev), and my published packages are listed on [PyPI](https://pypi.org/user/ScholarTensor/).
 
-A model swap passes your eval suite, then triples the invoice on silent retries. A three-line permission PR lands ahead of a review rule and turns `require_approval` into `allow`. A refund worker crashes mid-flight and a blind retry pays the customer twice.
+## Book Proposal & Submitted Chapters
 
-Standard tooling—dashboard averages, raw `git diff`, naive retries, and ungrounded RAG—lets those failures pass silently. TensorScholar builds small, independently installable CLI and Python packages that guard each boundary locally or in CI and leave an inspectable artifact behind.
+The two repositories below accompany two submitted book chapters and a book proposal. They distribute executable companion material and vector figures only; no manuscript chapters are hosted publicly.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-map-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/stack-map-light.svg">
-    <img alt="TensorScholar tools across system change, action authorization, and response grounding" src="assets/stack-map-light.svg" width="820">
-  </picture>
-</p>
+### [transformer-backward-pass](https://github.com/TensorScholar/transformer-backward-pass)
 
-## The six packages
+Companion PyTorch verification suite for *The Transformer Backward Pass: Derivations, Numerics, and Memory Contracts from Autograd to Tiled Attention*. It ships a deterministic CPU reference implementation of a frozen 29-ID Pre-RMSNorm autoregressive decoder (RoPE, SwiGLU, grouped-query attention), per-chapter verification scripts for Chapters 1–17, a `pytest` reconciliation suite, and vector figures. Derivations and numerics are checked along three axes: `float64` parity against PyTorch `autograd`, central finite-difference sweeps, and silent-bug mutation controls.
 
-| Package | When to reach for it | PyPI | CI |
+### [llmlab](https://github.com/TensorScholar/llmlab)
+
+Companion reference platform for *Inside Production LLM Systems: Engineering Latency, Cost, Reliability, and Security for Production AI Infrastructure*. It provides runnable implementations for Part 1 (Chapters 1–4: tracing and runtime contracts, KV-cache and roofline analysis, load generation and capacity planning, serving architectures) and for Chapter 10 (durable and multi-agent execution), on Python 3.11+ with PostgreSQL 16, local-first and without cloud dependencies.
+
+## Open-Source Packages
+
+Six standalone Python packages. Each one installs and runs on its own; none requires a hosted control plane.
+
+| Package | Focus | PyPI | CI |
 | --- | --- | --- | --- |
-| [`inferenceledger`](https://github.com/TensorScholar/inferenceledger) | Migrating a model or provider—catch cost spikes, retry-tail latency regressions, and unpriced failures | [`inferenceledger`](https://pypi.org/project/inferenceledger/) | [![inferenceledger CI](https://github.com/TensorScholar/inferenceledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/inferenceledger/actions/workflows/ci.yml) |
-| [`decisionlock`](https://github.com/TensorScholar/decisionlock) | Guarding side-effecting MCP calls—bind live digests and credential ceilings, reconcile before retrying | [`decisionlock`](https://pypi.org/project/decisionlock/) | [![decisionlock validation](https://github.com/TensorScholar/decisionlock/actions/workflows/self-hosted-validation.yml/badge.svg?branch=main)](https://github.com/TensorScholar/decisionlock/actions/workflows/self-hosted-validation.yml) |
-| [`permitdiff`](https://github.com/TensorScholar/permitdiff) | Reviewing agent permission PRs—catch rule-ordering approval bypasses and silent scope widening in CI | [`permitdiff`](https://pypi.org/project/permitdiff/) | [![permitdiff CI](https://github.com/TensorScholar/permitdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/permitdiff/actions/workflows/ci.yml) |
-| [`proofdiff`](https://github.com/TensorScholar/proofdiff) | Gating prompt or tool-schema edits—replay paired traces offline and emit a checksummed verdict | [`proofdiff`](https://pypi.org/project/proofdiff/) | [![proofdiff CI](https://github.com/TensorScholar/proofdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/proofdiff/actions/workflows/ci.yml) |
-| [`claimseal`](https://github.com/TensorScholar/claimseal) | Filling security questionnaires or RFPs—draft strictly from excerpts and re-verify reviews at export | [`claimseal`](https://pypi.org/project/claimseal/) | [![claimseal CI](https://github.com/TensorScholar/claimseal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/claimseal/actions/workflows/ci.yml) |
-| [`casecommit`](https://github.com/TensorScholar/casecommit) | Automating refunds or support actions—persist write-ahead claims and reconcile after crashes | [`casecommit`](https://pypi.org/project/casecommit/) | [![casecommit CI](https://github.com/TensorScholar/casecommit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/casecommit/actions/workflows/ci.yml) |
-
-## Install
-
-Install any single package on its own, or all six together on Python 3.11 or 3.12 (`inferenceledger` does not yet support Python 3.13+):
+| [`inferenceledger`](https://github.com/TensorScholar/inferenceledger) | Paired workload evidence, attempt-level cost reconciliation, and predeclared change gates for model and provider migrations. | [`inferenceledger`](https://pypi.org/project/inferenceledger/) | [![inferenceledger CI](https://github.com/TensorScholar/inferenceledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/inferenceledger/actions/workflows/ci.yml) |
+| [`decisionlock`](https://github.com/TensorScholar/decisionlock) | Signed decision receipts, credential ceilings, and reconcile-before-retry for side-effecting MCP calls. | [`decisionlock`](https://pypi.org/project/decisionlock/) | [![decisionlock CI](https://github.com/TensorScholar/decisionlock/actions/workflows/self-hosted-validation.yml/badge.svg?branch=main)](https://github.com/TensorScholar/decisionlock/actions/workflows/self-hosted-validation.yml) |
+| [`permitdiff`](https://github.com/TensorScholar/permitdiff) | Scenario replay and static authority analysis for agent permission-policy changes. | [`permitdiff`](https://pypi.org/project/permitdiff/) | [![permitdiff CI](https://github.com/TensorScholar/permitdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/permitdiff/actions/workflows/ci.yml) |
+| [`proofdiff`](https://github.com/TensorScholar/proofdiff) | Offline contract-based trace replay and release gating for prompt, policy, and tool-schema changes. | [`proofdiff`](https://pypi.org/project/proofdiff/) | [![proofdiff CI](https://github.com/TensorScholar/proofdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/proofdiff/actions/workflows/ci.yml) |
+| [`claimseal`](https://github.com/TensorScholar/claimseal) | Excerpt-only drafting and digest-bound review for RFP and security-questionnaire answers. | [`claimseal`](https://pypi.org/project/claimseal/) | [![claimseal CI](https://github.com/TensorScholar/claimseal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/claimseal/actions/workflows/ci.yml) |
+| [`casecommit`](https://github.com/TensorScholar/casecommit) | Approval-gated support actions with write-ahead execution claims and crash reconciliation. | [`casecommit`](https://pypi.org/project/casecommit/) | [![casecommit CI](https://github.com/TensorScholar/casecommit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TensorScholar/casecommit/actions/workflows/ci.yml) |
 
 ```bash
 python -m pip install inferenceledger decisionlock permitdiff proofdiff claimseal casecommit
 ```
 
-## Shared design habits
+### Scope
 
-- **Predeclare the gate.** Thresholds and policies are fixed before running, never tuned after seeing output.
-- **Keep missing evidence visible.** Unknown outcomes stay `unknown`, unpriced calls stay `null`, and unsupported questions stay `unanswerable`—never coerced into success or `$0.00`.
-- **Leave a local, verifiable artifact.** Every tool writes evidence you can inspect offline without trusting a hosted dashboard.
-
-## Current Scope
-
-These six packages are independent early releases and release candidates with no hosted control plane and no requirement to adopt the full set. Passing CI and local demos verify package contracts rather than external pilots or production guarantees—see each repository's `Current Scope` section for its exact status and limits.
-
-<p align="center">
-  <sub>Maintained by <a href="https://github.com/TensorScholar">TensorScholar</a>.</sub>
-</p>
+The six packages are independent early releases and release candidates, and the set can be adopted one package at a time. Passing CI and the local demos verify package contracts rather than external pilots or production guarantees; each repository's `Current Scope` section states its own limits. The full set installs on Python 3.11 or 3.12, because `inferenceledger` does not yet support Python 3.13+.
